@@ -26,6 +26,15 @@ Diagrams
 
 Activity Diagram 
 This diagram shows the steps a student follows when registering, logining in, offering a lift and requesting a lift
+<img width="500" alt="Activity Diagram on a Student System" src="https://github.com/user-attachments/assets/cb9ac59d-8e26-494e-a97f-69b30d7d5f71" />
+
+
+
+
+
+
+
+
 
 
 
