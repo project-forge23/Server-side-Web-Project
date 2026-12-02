@@ -70,6 +70,53 @@ Fields include:
 
 Table 2: Lifts 
 
+This table stores lift offers created by Student drivers
+
+Fields include: 
+
+1. lift.id (Primary Key)
+2. driver_id (Foreign Key)
+3. orign
+4. destination
+5. departure_datetime
+6. available_seats
+7. cost_per_seat
+8. lift_status
+9. notes
+
+Table 3: booking_requests
+
+This table stores requests made by passengers who want to book a seat on a lift. 
+
+Fields include: 
+
+1. booking_id(Primary Key)
+2. lift_id ( Foreign Key)
+3. passenger_id ( Foreign Key)
+4. seats_requested
+5. pickup_note
+6. request_status
+
+The Entity Relationship Diagram (ERD)
+
+The database has three connected tables: 
+1. One student can offer multiple lifts
+2. One lift can receive multiple booking requests
+3. One student can make multilple booking requests
+
+Entity Relationship Diagram 
+
+<img width="761" height="624" alt="Student Lift System  drawio" src="https://github.com/user-attachments/assets/dea1cd42-d895-4b82-b236-3fe58a76f226" />
+
+
+References 
+
+SQL - INSERT INTO Statement - https://youtu.be/Dndsh1dcx-U?si=MUayknQuEGaVHJlc
+How to Create Database & Table in HeidiSQL | 2 Methods | SQL Tutorial – https://youtu.be/T3D-h3ufDh8?si=a2e3UO-umv6e2a7C
+
+Activity Diagram link on lucidchart- https://lucid.app/lucidchart/03d79cee-de48-4ac6-8aae-9e3daf3035ab/edit?viewport_loc=-2036%2C463%2C5657%2C2548%2C0_0&invitationId=inv_fcaad7d4-f83f-49b9-ba87-d0e0ac693e28
+
+Entity Relationship Diagram (ERD) link - https://drive.google.com/file/d/1aNTJW732n_Nk3rCbEceu77N2XeXKOpo2/view?usp=sharing
 
 
 
