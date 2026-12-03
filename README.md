@@ -112,6 +112,7 @@ Entity Relationship Diagram
 References 
 
 SQL - INSERT INTO Statement - https://youtu.be/Dndsh1dcx-U?si=MUayknQuEGaVHJlc
+
 How to Create Database & Table in HeidiSQL | 2 Methods | SQL Tutorial – https://youtu.be/T3D-h3ufDh8?si=a2e3UO-umv6e2a7C
 
 Activity Diagram link on lucidchart- https://lucid.app/lucidchart/03d79cee-de48-4ac6-8aae-9e3daf3035ab/edit?viewport_loc=-2036%2C463%2C5657%2C2548%2C0_0&invitationId=inv_fcaad7d4-f83f-49b9-ba87-d0e0ac693e28
