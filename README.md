@@ -8,19 +8,15 @@ The aim of the system is to make travelling to college easier and help students 
 
 Main Features
 
-1. Login: Students can log in using their account details.
+ Offer a Lift: Students who are drivers can create lift by entering the starting location, destination, departure date and time and available seats and cost per seat.
 
-2. Registration: New Students can create an account by entering their personal details.
+ View Available Lifts: Students can view lift offers to find journeys that suit them.
 
-3. Offer a Lift: Students who are drivers can create lift by entering the starting location, destination, departure date and time and available seats and cost per seat.
+ Request a Lift: Passengers can request a seat on a avaliable lift.
 
-4. View Available Lifts: Students can view lift offers to find journeys that suit them.
+ Booking Status: Booking requests can have different statuses, such as Pending, Approved or Rejected.
 
-5. Request a Lift: Passengers can request a seat on a avaliable lift.
-
-6. Booking Status: Booking requests can have different statuses, such as Pending, Approved or Rejected.
-
-7. Students Details: Student information is stored in the database, including contact details and whether the student is a driver.
+ Students Details: Student information is stored in the database, including contact details and whether the student is a driver.
 
 Diagrams 
 
@@ -37,10 +33,6 @@ Php Functionality
 PHP is used on the server side of the website to process information and communicate with the MySQL database. 
 
 PHP is used for: 
-
-Registration: Processing information entered by new students and saving their details in the database. 
-
-Login: Checking the students login details and allowing access to the system. 
 
 Database connection: Connectng to the website to the MySQL database. 
 
