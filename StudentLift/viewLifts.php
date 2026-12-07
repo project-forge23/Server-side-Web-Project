@@ -1,4 +1,64 @@
+<?php
 
+$message = "";
+$connected = false;
+
+$origin = $_GET["start_location"] ?? "";
+$destination = $_GET["destination"] ?? "";
+$date = $_GET["departure_date"] ?? "";
+
+try {
+
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
+    require_once __DIR__ . "/../db_connect.php";
+
+
+    $origins = mysqli_query($conn,
+        "SELECT DISTINCT origin FROM lifts ORDER BY origin");
+
+
+    $destinations = mysqli_query($conn,
+        "SELECT DISTINCT destination FROM lifts ORDER BY destination");
+
+
+    $sql = "SELECT lifts.*, students.first_name, students.last_name
+            FROM lifts
+            JOIN students
+            ON lifts.driver_id = students.student_id
+            WHERE lifts.available_seats > 0
+            AND lifts.lift_status = 'Scheduled'
+            AND lifts.origin LIKE ?
+            AND lifts.destination LIKE ?
+            AND DATE(lifts.departure_datetime) LIKE ?
+            ORDER BY lifts.departure_datetime";
+
+    $searchOrigin = "%" . $origin . "%";
+    $searchDestination = "%" . $destination . "%";
+    $searchDate = "%" . $date . "%";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param($stmt, "sss",
+        $searchOrigin,
+        $searchDestination,
+        $searchDate
+    );
+
+    mysqli_stmt_execute($stmt);
+
+    $lifts = mysqli_stmt_get_result($stmt);
+
+    $connected = true;
+
+} catch (mysqli_sql_exception $error) {
+
+    $connected = false;
+    $message = "Database is currently unavailable.";
+
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,18 +72,79 @@
 <body>
 
     <header>
-        
-<div class="brand">
 
-    <img src="images/tudlogo.jpeg" alt="TU Dublin Logo">
+        <div class="brand">
 
-    <div>
-        <h2>StudentLift</h2>
-        <small>Blanchardstown Campus</small>
-    </div>
+            <img src="images/tudlogo.jpeg" alt="TU Dublin Logo">
 
-</div>
+            <div>
+                <h2>StudentLift</h2>
+                <small>Blanchardstown Campus</small>
+            </div>
 
+        </div>
+        <?php if (!$connected) { ?>
+
+            <div class="liftCard">
+                <p><?php echo htmlspecialchars($message); ?></p>
+            </div>
+
+        <?php } elseif (mysqli_num_rows($lifts) == 0) { ?>
+
+            <div class="liftCard">
+                <p>No available lifts found.</p>
+            </div>
+
+        <?php } else { ?>
+
+            <?php while ($row = mysqli_fetch_assoc($lifts)) { ?>
+
+                <div class="liftCard">
+
+                    <h2>
+                        <?php echo htmlspecialchars($row["origin"]); ?>
+                        to
+                        <?php echo htmlspecialchars($row["destination"]); ?>
+                    </h2>
+
+                    <p><strong>Driver:</strong>
+                        <?php echo htmlspecialchars(
+                            $row["first_name"] . " " . $row["last_name"]
+                        ); ?>
+                    </p>
+
+                    <p><strong>Date:</strong>
+                        <?php echo date(
+                            "d F Y",
+                            strtotime($row["departure_datetime"])
+                        ); ?>
+                    </p>
+
+                    <p><strong>Time:</strong>
+                        <?php echo date(
+                            "h:i A",
+                            strtotime($row["departure_datetime"])
+                        ); ?>
+                    </p>
+
+                    <p><strong>Available Seats:</strong>
+                        <?php echo $row["available_seats"]; ?>
+                    </p>
+
+                    <p class="price">
+                        €<?php echo number_format($row["cost_per_seat"], 2); ?>
+                        per seat
+                    </p>
+
+                    <a href="requestLift.php?lift_id=<?php echo $row['lift_id']; ?>" class="button">
+                        Request a Lift
+                    </a>
+
+                </div>
+
+            <?php } ?>
+
+        <?php } ?>
 
         <nav>
             <a href="index.php">Home</a>
@@ -45,12 +166,50 @@
         <form method="GET">
 
             <label>Starting Location</label>
-            <input type="text" name="start_location"
-                placeholder="Where are you travelling from?">
 
-            <label>Destination</label>
-            <input type="text" name="destination"
-                placeholder="Where are you travelling to?">
+            <select name="start_location">
+
+                <option value="">All Starting Locations</option>
+
+                <?php if ($connected) { ?>
+
+                    <?php while ($row = mysqli_fetch_assoc($origins)) { ?>
+
+                        <option value="<?php echo htmlspecialchars($row['origin']); ?>" <?php if ($origin == $row['origin'])
+                               echo "selected"; ?>>
+
+                            <?php echo htmlspecialchars($row['origin']); ?>
+
+                        </option>
+
+                    <?php } ?>
+
+                <?php } ?>
+
+            </select>
+
+<label>Destination</label>
+
+<select name="destination">
+
+    <option value="">All Destinations</option>
+
+    <?php if ($connected) { ?>
+
+        <?php while ($row = mysqli_fetch_assoc($destinations)) { ?>
+
+            <option value="<?php echo htmlspecialchars($row['destination']); ?>"
+                <?php if ($destination == $row['destination']) echo "selected"; ?>>
+
+                <?php echo htmlspecialchars($row['destination']); ?>
+
+            </option>
+
+        <?php } ?>
+
+    <?php } ?>
+
+</select>
 
             <label>Travel Date</label>
             <input type="date" name="departure_date">
@@ -63,59 +222,6 @@
 
     </div>
 
-
-    <div class="liftCard">
-
-        <h2>Naas to TU Dublin</h2>
-
-        <p><strong>Driver:</strong> John</p>
-        <p><strong>Date:</strong> 8 December 2026</p>
-        <p><strong>Time:</strong> 08:00 AM</p>
-        <p><strong>Available Seats:</strong> 3</p>
-
-        <p class="price">€5.00 per seat</p>
-
-        <a href="requestLift.php?lift_id=1" class="button">
-            Request a Lift
-        </a>
-
-    </div>
-
-
-    <div class="liftCard">
-
-        <h2>Trim to TU Dublin</h2>
-
-        <p><strong>Driver:</strong> Sarah</p>
-        <p><strong>Date:</strong> 8 December 2026</p>
-        <p><strong>Time:</strong> 09:00 AM</p>
-        <p><strong>Available Seats:</strong> 2</p>
-
-        <p class="price">€4.00 per seat</p>
-
-        <a href="requestLift.php?lift_id=2" class="button">
-            Request a Lift
-        </a>
-
-    </div>
-
-
-    <div class="liftCard">
-
-        <h2>Blanchardstown to TU Dublin</h2>
-
-        <p><strong>Driver:</strong> Mark</p>
-        <p><strong>Date:</strong> 9 December 2026</p>
-        <p><strong>Time:</strong> 10:00 AM</p>
-        <p><strong>Available Seats:</strong> 1</p>
-
-        <p class="price">€3.00 per seat</p>
-
-        <a href="requestLift.php?lift_id=3" class="button">
-            Request a Lift
-        </a>
-
-    </div>
 
     <footer>
         <h3>StudentLift</h3>
