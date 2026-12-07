@@ -1,4 +1,4 @@
-Student Lift System
+---Student Lift System
 
 
 CREATE TABLE students
@@ -15,7 +15,7 @@ CREATE TABLE students
     primary key(student_id)
 );
 
-Test Data
+---Test Data
 
 INSERT INTO students(university_number,first_name,last_name,email,phone_number,is_driver,car_model,license_plate) VALUES('STU1001','Aoife','Murphy','aoife.murphy@campus.edu','085-111-2233',TRUE,'Toyota Yaris','211-C-4821');
 
