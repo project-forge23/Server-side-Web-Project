@@ -98,7 +98,6 @@ The database has three connected tables:
 
 Entity Relationship Diagram 
 
-<img width="761" height="624" alt="Student Lift System  drawio" src="https://github.com/user-attachments/assets/dea1cd42-d895-4b82-b236-3fe58a76f226" />
 
 
 References 
