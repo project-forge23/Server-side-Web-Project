@@ -25,7 +25,8 @@ Diagrams
 Activity Diagram 
 
 This diagram shows the steps a student follows when registering, logining in, offering a lift and requesting a lift
-<img width="500" alt="Activity Diagram on a Student System" src="https://github.com/user-attachments/assets/cb9ac59d-8e26-494e-a97f-69b30d7d5f71" />
+<img width="366" height="581" alt="Activity Diagram on a Student System" src="https://github.com/user-attachments/assets/180a552f-b848-480f-ba7b-39e6e01b611c" />
+
 
 
 Php Functionality 
@@ -98,6 +99,7 @@ The database has three connected tables:
 
 Entity Relationship Diagram 
 
+<img width="500" alt="Student Lift System drawio" src="https://github.com/user-attachments/assets/83a93885-67be-4c9e-9352-669edd70e898" />
 
 
 References 
