@@ -6,12 +6,6 @@ $password = "";
 $dbname = "student_carpool";
 $port = 3306;
 
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 $conn = mysqli_connect($servername, $username, $password, $dbname, $port);
-
-if (!$conn) {
-    die("Connection failed: " . mysqli_connect_error());
-} else {
-    echo "Database connected successfully!";
-}
-
-?>
+mysqli_set_charset($conn, 'utf8mb4');

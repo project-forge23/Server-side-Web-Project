@@ -1,5 +1,7 @@
+USE student_carpool;
 
-Student Lift System
+
+-- Student Lift System
 
 
 CREATE TABLE lifts
@@ -17,7 +19,7 @@ CREATE TABLE lifts
     foreign key(driver_id) references students(student_id)
 );
 
-Test Data
+-- Test Data
 
 INSERT INTO lifts(driver_id,origin,destination,departure_datetime,available_seats,cost_per_seat,lift_status,notes) VALUES(1,'Main Campus North Gate','City Centre Bus Station','2026-12-02 08:30:00',3,2.50,'Scheduled','Leaving promptly at 8:30 AM. Space for backpacks.');
 

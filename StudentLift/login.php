@@ -1,4 +1,4 @@
-
+<?php require __DIR__ . "/auth.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -42,6 +42,9 @@
     <div class="formBox">
 
         <form method="POST">
+            <?php if ($authError !== "") { ?>
+                <p role="alert"><?php echo htmlspecialchars($authError); ?></p>
+            <?php } ?>
 
             <label>Email Address</label>
             <input type="email" name="email"

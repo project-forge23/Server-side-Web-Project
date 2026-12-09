@@ -1,5 +1,7 @@
+USE student_carpool;
 
-Student Lift System
+
+-- Student Lift System
 
 CREATE TABLE booking_requests
 (
@@ -14,7 +16,7 @@ CREATE TABLE booking_requests
     foreign key(passenger_id) references students(student_id)
 );
 
-Test Data
+-- Test Data
 
 INSERT INTO booking_requests(lift_id,passenger_id,seats_requested,pickup_note,request_status) VALUES(1,3,1,'Waiting beside the security cabin at North Gate.','Approved');
 

@@ -1,4 +1,4 @@
-
+<?php require __DIR__ . "/auth.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -42,6 +42,12 @@
     <div class="formBox">
 
         <form method="POST">
+            <?php if ($authError !== "") { ?>
+                <p role="alert"><?php echo htmlspecialchars($authError); ?></p>
+            <?php } ?>
+
+            <label>University number</label>
+            <input name="university_number" maxlength="20" required>
 
             <label>Full Name</label>
             <input type="text" name="name"
@@ -61,6 +67,7 @@
                 minlength="8" required>
 
             <label>Account Type</label>
+            <input name="license_plate" maxlength="20" placeholder="Registration plate (drivers)" aria-label="Registration plate">
             <select name="is_driver">
                 <option value="0">Passenger</option>
                 <option value="1">Driver</option>

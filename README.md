@@ -136,3 +136,11 @@ Entity Relationship Diagram (ERD) link - https://drive.google.com/file/d/1aNTJW7
    
 
 
+
+## Running the project locally
+
+1. Check out the **main** branch. Start MySQL and Apache in XAMPP.
+2. On a fresh MySQL server, import the three files in **sql scripts** in numbered order. They create and populate **student_carpool**. For an existing installation, back it up and add the missing **password_hash** column with **ALTER TABLE students ADD COLUMN password_hash VARCHAR(255) NULL** if the column is absent. Use the existing database to run that statement.
+3. Put the repository folder in **htdocs** and open **http://localhost/Server-side-Web-Project/StudentLift/index.php**. Match the database details in **db_connect.php** to your local setup.
+4. Register two test accounts with different university numbers and emails. Select the driver option and provide a registration plate for one account. The SQL sample accounts have no passwords.
+5. Sign in as the driver, offer a lift, and sign out. Sign in as the passenger, filter for the lift, request a seat, and open My Bookings. Sign in as the driver, open Manage Requests, and approve or reject it.

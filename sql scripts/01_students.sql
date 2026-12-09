@@ -1,4 +1,7 @@
----Student Lift System
+CREATE DATABASE IF NOT EXISTS student_carpool;
+USE student_carpool;
+
+-- Student Lift System
 
 
 CREATE TABLE students
@@ -12,10 +15,11 @@ CREATE TABLE students
     is_driver           BOOLEAN NOT NULL DEFAULT FALSE,
     car_model           varchar(80) NULL,
     license_plate       varchar(20) NULL,
+    password_hash VARCHAR(255) NULL,
     primary key(student_id)
 );
 
----Test Data
+-- Test Data
 
 INSERT INTO students(university_number,first_name,last_name,email,phone_number,is_driver,car_model,license_plate) VALUES('STU1001','Aoife','Murphy','aoife.murphy@campus.edu','085-111-2233',TRUE,'Toyota Yaris','211-C-4821');
 

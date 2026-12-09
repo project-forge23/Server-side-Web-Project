@@ -1,5 +1,13 @@
 <?php
 
+session_start();
+$studentId = (int) ($_SESSION['student_id'] ?? 0);
+if ($studentId < 1) {
+    header('Location: login.php');
+    exit;
+}
+
+
 $message = "";
 $connected = false;
 $lift = null;
@@ -30,6 +38,7 @@ try {
         $conn,
         "SELECT student_id, first_name, last_name
          FROM students
+         WHERE student_id = {$studentId}
          ORDER BY first_name"
     );
 
@@ -42,7 +51,7 @@ try {
 
     if ($_SERVER["REQUEST_METHOD"] == "POST" && $lift) {
 
-        $passenger_id = (int) $_POST["passenger_id"];
+        $passenger_id = $studentId;
         $seats = (int) $_POST["seats"];
         $pickup_note = trim($_POST["pickup"]);
         $status = "Pending";

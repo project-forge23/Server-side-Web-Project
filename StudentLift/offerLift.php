@@ -1,5 +1,13 @@
 <?php
 
+session_start();
+$studentId = (int) ($_SESSION['student_id'] ?? 0);
+if ($studentId < 1) {
+    header('Location: login.php');
+    exit;
+}
+
+
 $message = "";
 $connected = false;
 
@@ -11,7 +19,7 @@ try {
         $conn,
         "SELECT student_id, first_name, last_name, license_plate
          FROM students
-         WHERE is_driver = 1 AND license_plate IS NOT NULL"
+         WHERE student_id = {$studentId} AND is_driver = 1 AND license_plate IS NOT NULL"
     );
 
     $origins = mysqli_query(
@@ -28,7 +36,7 @@ try {
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-        $driver_id = (int) $_POST["driver_id"];
+        $driver_id = $studentId;
         $origin = $_POST["start_location"];
         $destination = $_POST["destination"];
 

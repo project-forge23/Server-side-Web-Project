@@ -1,4 +1,23 @@
+<?php
+session_start();
+$studentId = (int) ($_SESSION['student_id'] ?? 0);
+if ($studentId < 1) {
+    header('Location: login.php');
+    exit;
+}
 
+$student = null;
+try {
+    require_once __DIR__ . '/../db_connect.php';
+    $stmt = mysqli_prepare($conn, 'SELECT first_name, last_name, email, phone_number, is_driver
+        FROM students WHERE student_id = ?');
+    mysqli_stmt_bind_param($stmt, 'i', $studentId);
+    mysqli_stmt_execute($stmt);
+    $student = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+} catch (mysqli_sql_exception $error) {
+    error_log($error->getMessage());
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -37,42 +56,20 @@
 
     <div class="pageTitle">
         <h1>My Profile</h1>
-        <p>View and update your personal details.</p>
+        <p>View your personal details.</p>
     </div>
 
     <div class="formBox">
 
-        <div class="profileIcon">
-            👤
-        </div>
-
         <h2 class="profileName">Student Account</h2>
-
-        <form method="POST">
-
-            <label>Full Name</label>
-            <input type="text" name="name"
-                placeholder="Enter your full name" required>
-
-            <label>Email Address</label>
-            <input type="email" name="email"
-                placeholder="Enter your email" required>
-
-            <label>Phone Number</label>
-            <input type="tel" name="phone"
-                placeholder="Enter your phone number" required>
-
-            <label>Account Type</label>
-            <select name="is_driver">
-                <option value="0">Passenger</option>
-                <option value="1">Driver</option>
-            </select>
-
-            <button type="submit" class="button">
-                Update Profile
-            </button>
-
-        </form>
+        <?php if ($student) { ?>
+            <p><strong>Name:</strong> <?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></p>
+            <p><strong>Email:</strong> <?= htmlspecialchars($student['email']) ?></p>
+            <p><strong>Phone:</strong> <?= htmlspecialchars($student['phone_number']) ?></p>
+            <p><strong>Account type:</strong> <?= $student['is_driver'] ? 'Driver' : 'Passenger' ?></p>
+        <?php } else { ?>
+            <p>Profile details are unavailable.</p>
+        <?php } ?>
 
         <div class="profileLinks">
 

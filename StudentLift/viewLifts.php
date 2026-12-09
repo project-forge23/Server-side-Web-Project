@@ -83,69 +83,6 @@ try {
             </div>
 
         </div>
-        <?php if (!$connected) { ?>
-
-            <div class="liftCard">
-                <p><?php echo htmlspecialchars($message); ?></p>
-            </div>
-
-        <?php } elseif (mysqli_num_rows($lifts) == 0) { ?>
-
-            <div class="liftCard">
-                <p>No available lifts found.</p>
-            </div>
-
-        <?php } else { ?>
-
-            <?php while ($row = mysqli_fetch_assoc($lifts)) { ?>
-
-                <div class="liftCard">
-
-                    <h2>
-                        <?php echo htmlspecialchars($row["origin"]); ?>
-                        to
-                        <?php echo htmlspecialchars($row["destination"]); ?>
-                    </h2>
-
-                    <p><strong>Driver:</strong>
-                        <?php echo htmlspecialchars(
-                            $row["first_name"] . " " . $row["last_name"]
-                        ); ?>
-                    </p>
-
-                    <p><strong>Date:</strong>
-                        <?php echo date(
-                            "d F Y",
-                            strtotime($row["departure_datetime"])
-                        ); ?>
-                    </p>
-
-                    <p><strong>Time:</strong>
-                        <?php echo date(
-                            "h:i A",
-                            strtotime($row["departure_datetime"])
-                        ); ?>
-                    </p>
-
-                    <p><strong>Available Seats:</strong>
-                        <?php echo $row["available_seats"]; ?>
-                    </p>
-
-                    <p class="price">
-                        €<?php echo number_format($row["cost_per_seat"], 2); ?>
-                        per seat
-                    </p>
-
-                    <a href="requestLift.php?lift_id=<?php echo $row['lift_id']; ?>" class="button">
-                        Request a Lift
-                    </a>
-
-                </div>
-
-            <?php } ?>
-
-        <?php } ?>
-
         <nav>
             <a href="index.php">Home</a>
             <a href="viewLifts.php">Find a Lift</a>
@@ -212,7 +149,7 @@ try {
 </select>
 
             <label>Travel Date</label>
-            <input type="date" name="departure_date">
+            <input type="date" name="departure_date" value="<?php echo htmlspecialchars($date); ?>">
 
             <button type="submit" class="button">
                 Search Lifts
@@ -222,6 +159,69 @@ try {
 
     </div>
 
+
+        <?php if (!$connected) { ?>
+
+            <div class="liftCard">
+                <p><?php echo htmlspecialchars($message); ?></p>
+            </div>
+
+        <?php } elseif (mysqli_num_rows($lifts) == 0) { ?>
+
+            <div class="liftCard">
+                <p>No available lifts found.</p>
+            </div>
+
+        <?php } else { ?>
+
+            <?php while ($row = mysqli_fetch_assoc($lifts)) { ?>
+
+                <div class="liftCard">
+
+                    <h2>
+                        <?php echo htmlspecialchars($row["origin"]); ?>
+                        to
+                        <?php echo htmlspecialchars($row["destination"]); ?>
+                    </h2>
+
+                    <p><strong>Driver:</strong>
+                        <?php echo htmlspecialchars(
+                            $row["first_name"] . " " . $row["last_name"]
+                        ); ?>
+                    </p>
+
+                    <p><strong>Date:</strong>
+                        <?php echo date(
+                            "d F Y",
+                            strtotime($row["departure_datetime"])
+                        ); ?>
+                    </p>
+
+                    <p><strong>Time:</strong>
+                        <?php echo date(
+                            "h:i A",
+                            strtotime($row["departure_datetime"])
+                        ); ?>
+                    </p>
+
+                    <p><strong>Available Seats:</strong>
+                        <?php echo $row["available_seats"]; ?>
+                    </p>
+
+                    <p class="price">
+                        €<?php echo number_format($row["cost_per_seat"], 2); ?>
+                        per seat
+                    </p>
+
+                    <a href="requestLift.php?lift_id=<?php echo $row['lift_id']; ?>" class="button">
+                        Request a Lift
+                    </a>
+
+                </div>
+
+            <?php } ?>
+
+        <?php } ?>
 
     <footer>
         <h3>StudentLift</h3>
